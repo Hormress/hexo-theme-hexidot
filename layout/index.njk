@@ -10,3 +10,16 @@
 {% if page.tags.length %}<div class="page-tags"><span>
     {{ list_tags(page.tags, {style: false, show_count: false, separator: ''}) | safe }}
 </span></div>{% endif %}
+<div id="page-info-break"></div>
+<div id="page-options-container">
+    <div id="page-info">
+        <time datetime="{{ page.date.toISOString() }}">
+            {{ __('published') }} {{ date(page.date, 'DD MMM YYYY HH:mm') }} ({{ relative_date(page.date) }}), 
+        </time>
+        {% if page.updated > page.date %}
+        <time datetime="{{ page.updated.toISOString() }}">
+            {{ __('updated') }} {{ date(page.updated, 'DD MMM YYYY HH:mm') }} ({{ relative_date(page.updated) }})
+        </time>
+    {% endif %}
+    </div>
+</div>
