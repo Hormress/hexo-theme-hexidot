@@ -1,4 +1,5 @@
-{% if (page.license) %}
-    {{ __('page_license_text') }} <a href="{{ page.license.url }}">{{ page.license.type }}</a>
+{% if page.license %}
+    {{ __('page_license_text') }} {% if page.license.url %}<a href="{{ page.license.url }}">{{ page.license.type }}</a>{% else %}{{ page.license.type }}{% endif %}
+{% else %}
+    {{ __('license_text') }} {% if theme.license.url %}<a href="{{ theme.license.url }}">{{ theme.license.type }}</a>{% else %}{{ theme.license.type }}{% endif %}
 {% endif %}
-{{ __('license_text') }} <a href="{{ theme.license.url }}">{{ theme.license.type }}</a>
